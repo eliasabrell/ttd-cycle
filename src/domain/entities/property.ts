@@ -10,6 +10,18 @@ export class Property {
     private maxGuests: number,
     private basePricePerNight: number
   ) {
+    if (!name || name.trim() === "") {
+      throw new Error("O nome da propriedade é obrigatório.");
+    }
+    if (maxGuests <= 0) {
+      throw new Error("A capacidade máxima deve ser maior que zero.");
+    }
+    if (basePricePerNight === undefined || basePricePerNight === null) {
+      throw new Error("O preço base por noite é obrigatório.");
+    }
+    if (basePricePerNight <= 0) {
+      throw new Error("O preço base por noite deve ser maior que zero.");
+    }
     if (!name) {
       throw new Error("O nome é obrigatório");
     }

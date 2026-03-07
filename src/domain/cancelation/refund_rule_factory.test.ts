@@ -1,8 +1,24 @@
-/*
-Crie testes unitários para validar o comportamento da fábrica RefundRuleFactory.
-Valide os diferentes cenários de decisão baseados no número de dias até o check-in.
-*/
+import { RefundRuleFactory } from "./refund_rule_factory";
+import { FullRefund } from "./full_refund";
+import { PartialRefund } from "./partial_refund";
+import { NoRefund } from "./no_refund";
 
-it("deve retornar FullRefund quando a reserva for cancelada com mais de 7 dias de antecedência")
-it("deve retornar PartialRefund quando a reserva for cancelada entre 1 e 7 dias de antecedência")
-it("deve retornar NoRefund quando a reserva for cancelada com menos de 1 dia de antecedência")
+describe("RefundRuleFactory", () => {
+  it("deve retornar FullRefund quando a reserva for cancelada com mais de 7 dias de antecedência", () => {
+    const rule = RefundRuleFactory.getRefundRule(8);
+    expect(rule).toBeInstanceOf(FullRefund);
+  });
+
+  it("deve retornar PartialRefund quando a reserva for cancelada entre 1 e 7 dias de antecedência", () => {
+    const rule = RefundRuleFactory.getRefundRule(5);
+    expect(rule).toBeInstanceOf(PartialRefund);
+    
+    const ruleLimit = RefundRuleFactory.getRefundRule(1);
+    expect(ruleLimit).toBeInstanceOf(PartialRefund);
+  });
+
+  it("deve retornar NoRefund quando a reserva for cancelada com menos de 1 dia de antecedência", () => {
+    const rule = RefundRuleFactory.getRefundRule(0);
+    expect(rule).toBeInstanceOf(NoRefund);
+  });
+});

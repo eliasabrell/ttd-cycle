@@ -83,9 +83,11 @@ export class Booking {
     const checkInDate = this.dateRange.getStartDate();
     const timeDiff = checkInDate.getTime() - currentDate.getTime();
     const daysUntilCheckIn = Math.ceil(timeDiff / (1000 * 3600 * 24));
-
     const refundRule = RefundRuleFactory.getRefundRule(daysUntilCheckIn);
-    this.totalPrice = refundRule.calculateRefund(this.totalPrice);
+    const refundAmount = refundRule.calculateRefund(this.totalPrice);
+    
+    this.totalPrice -= refundAmount; 
+    
     this.status = "CANCELLED";
   }
 }

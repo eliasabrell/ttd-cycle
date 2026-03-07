@@ -26,7 +26,7 @@ export class BookingService {
       throw new Error("Usuário não encontrado.");
     }
 
-    const dateRange = new DateRange(dto.startDate, dto.endDate); // altamente acoplado precisa de mock
+    const dateRange = new DateRange(dto.startDate, dto.endDate);
 
     const booking = new Booking(
       uuidv4(),
@@ -47,7 +47,8 @@ export class BookingService {
       throw new Error("Reserva não encontrada.");
     }
 
-    booking?.cancel(new Date());
-    await this.bookingRepository.save(booking!);
+    booking.cancel(new Date());
+    
+    await this.bookingRepository.save(booking);
   }
 }

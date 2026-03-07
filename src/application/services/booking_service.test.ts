@@ -186,14 +186,10 @@ describe("BookingService", () => {
   });
 
   it("deve lançar um erro ao tentar cancelar uma reserva inexistente", async () => {
-    const bookingId = "invalid-id";
+    const bookingId = "invalid-id"; // ID que nunca foi salvo no fake
 
     await expect(bookingService.cancelBooking(bookingId)).rejects.toThrow(
       "Reserva não encontrada."
     );
   });
 });
-
-//Adicione um teste para garantir que o sistema retorne um erro ao tentar cancelar uma reserva inexistente.
-it("deve retornar erro ao tentar cancelar uma reserva que não existe")
-//resultado esperado: Mensagem de erro: "Reserva não encontrada."
